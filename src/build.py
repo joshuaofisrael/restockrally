@@ -2,10 +2,12 @@ import os, json, html, re, shutil, datetime
 from zoneinfo import ZoneInfo
 from data import SITE, RELEASES, RESTOCKS
 from articles import ARTICLES
+from articles_2026_12 import ARTICLES_2026_12
 from guides_2026_11_12 import GUIDES_1112
 from guides_where_2026_11_12 import GUIDES_WHERE_1112
 from related import RELATED
-ARTICLES=ARTICLES+GUIDES_1112+GUIDES_WHERE_1112
+import drop_lifecycle
+ARTICLES=ARTICLES+GUIDES_1112+GUIDES_WHERE_1112+ARTICLES_2026_12
 import sys, subprocess, legal_gate
 # Legal hold gate layer 1: a flagged article is never rendered (saved as HOLD_REVIEW draft + queue.jsonl instead).
 ARTICLES=[a for a in ARTICLES if legal_gate.gate_article(a)]
@@ -137,6 +139,15 @@ write("/raffles/","Sneaker raffles and draws","How sneaker raffles and draws wor
 <h2>How raffles work</h2><p>A raffle or draw lets you enter for the chance to buy a pair at retail. Retailers pick winners at random and charge only the winners. Nike runs many launches on the SNKRS app as timed draws. Enter only through the retailer's own site or app, never through a link that asks for a fee to enter.</p>
 <h2>Staying safe</h2><ul><li>Check the web address belongs to the retailer.</li><li>No genuine retailer raffle charges an entry fee.</li><li>Watch for winner emails that ask you to pay through a new link; go to the retailer directly instead.</li></ul>
 <p>See the <a href="/releases/">release calendar</a> for upcoming dates.</p>""")
+# Drop announcements: past tense after the drop date, 301 once they are only an expired notice.
+_sku_to_shoe, _sku_dups = {}, set()
+for _r in REL:
+    _k = (_r.get("sku") or "").upper()
+    if not _k: continue
+    if _k in _sku_to_shoe: _sku_dups.add(_k)
+    _sku_to_shoe[_k] = _r["slug"]
+for _k in _sku_dups: _sku_to_shoe.pop(_k, None)
+ARTICLES, RETIRED, _DROP_NOTES = drop_lifecycle.apply_drop_lifecycle(ARTICLES, NOW, {r["slug"] for r in REL}, _sku_to_shoe)
 # articles
 ART=sorted(ARTICLES,key=lambda a:pub_dt(a),reverse=True)
 _BYART={a["slug"]:a for a in ART}
@@ -391,6 +402,33 @@ page("/disclaimer/","Disclaimer","Disclaimer for "+N+".",f"<p>{N} publishes news
 page("/copyright/","Copyright & DMCA","Copyright and DMCA policy for "+N+".",f"<p>We write original text. News images are original editorial pictures made for this site and are AI-generated; each links to our <a href='/image-policy/'>image policy</a>. They are not photographs of a product, and we do not use third-party photos. If you believe content on {N} infringes your copyright, send a notice through our <a href='/contact/'>contact form</a> with: your contact details, the work you claim is infringed, the URL of the material, a statement of good faith belief that the use is not authorized, a statement that the notice is accurate and that you are the owner or authorized to act, and your signature. We remove material promptly on a valid notice and may restore it on a valid counter notice.</p>",legal=True)
 page("/affiliate-disclosure/","Affiliate Disclosure","Affiliate and advertising disclosure for "+N+".",f"<p>{N} may earn a commission when you buy through some retailer links on this site, at no extra cost to you. Right now our where to buy links are plain links to official retailers. When a link becomes an affiliate link, this page and the link label will say so. Commissions never decide what we cover or how we rank releases.</p>",legal=True)
 write("/404.html","Page not found","Page not found.","<h1>Page not found</h1><p>Try the <a href='/releases/'>release calendar</a> or the <a href='/'>homepage</a>.</p>",index=False)
+# Retired drop notes: full copy under /archive/ (noindex) and a 301 from the old URL.
+_redirect_lines=[]
+_repo_root=os.path.dirname(OUT)
+for _item in RETIRED:
+    a=_item["article"]
+    dest=_item["redirect"]
+    where="release calendar" if dest.rstrip("/")=="/releases" else "shoe page"
+    srcs="".join(f'<li><a href="{e(u)}">{e(t)}</a> <span class="source-meta">{e(p)}, {nice(d)}</span></li>' for t,u,p,d in a["sources"])
+    iso,label=stamp(a)
+    published=pub_dt(a).strftime("%Y-%m-%dT%H:%M:%SZ")
+    modified=a.get("updated") or a["date"]
+    if len(modified)<=10: modified=modified+"T18:00:00Z"
+    fig=""
+    if a.get("image"):
+        fig=f'<figure class="story-figure"><img src="{e(a["image"])}" alt="{e(a.get("image_alt") or a["title"])}" width="1280" height="720"><figcaption>AI-generated image. <a class="src" href="/image-policy/">Source</a></figcaption></figure>'
+    note=f'<p class="drop-status">Archive copy. The public URL for this note redirects to the <a href="{e(dest)}">{where}</a>.</p>'
+    body=f"""<article class="story-page"><header class="article-head"><p class="story-kicker"><span class="chip">{e(a['category'])}</span> <time datetime="{iso}">{e(label)}</time></p><h1>{e(a['title'])}</h1><p class="byline">By the {N} desk</p><p class="dek">{e(a['description'])}</p></header>
+{note}{fig}<div class="prose">{a['body']}</div><section class="sources" aria-labelledby="sh"><h2 id="sh">Sources</h2><ol>{srcs}</ol></section></article>"""
+    ld=[{"@type":"NewsArticle","headline":a["title"],"description":a["description"],"datePublished":published,"dateModified":modified,"mainEntityOfPage":U+"/archive/news/"+a["slug"]+"/","author":{"@type":"Organization","name":N+" desk","url":U+"/about/"},"publisher":{"@id":U+"/#org"}}]
+    if a.get("image"): ld[0]["image"]=U+a["image"]
+    write(f"/archive/news/{a['slug']}/", a["title"], a["description"], body, ld, index=False, lastmod=a.get("updated") or a["date"], image=a.get("image"))
+    _copy_to=os.path.join(_repo_root,"archive","news",a["slug"])
+    os.makedirs(_copy_to, exist_ok=True)
+    shutil.copy(os.path.join(OUT,"archive","news",a["slug"],"index.html"), os.path.join(_copy_to,"index.html"))
+    _redirect_lines.append(f"/news/{a['slug']} {dest} 301")
+    _redirect_lines.append(f"/news/{a['slug']}/ {dest} 301")
+open(f"{OUT}/_redirects","w").write(("\n".join(_redirect_lines)+"\n") if _redirect_lines else "")
 # seo files
 sm="".join(f"<url><loc>{U}{p}</loc><lastmod>{lm}</lastmod></url>" for p,lm in pages)
 open(f"{OUT}/sitemap.xml","w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
@@ -409,3 +447,6 @@ if legal_gate.main([]) != 0:
     print("HOLD_REVIEW: build refused, docs/ restored to the last published version"); sys.exit(3)
 print(len(pages),"pages")
 print(f"next-reads: {_REL_OK} articles with 3 or more, {_REL_SHORT} with fewer")
+print(f"drop lifecycle: {len(_DROP_NOTES)} aged, {len(RETIRED)} redirected")
+for _slug,_why,_canon,_title in _DROP_NOTES:
+    print(f"  {_why}: /news/{_slug}/ {_canon}")
