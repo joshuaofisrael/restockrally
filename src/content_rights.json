@@ -251,6 +251,26 @@
     "licence": "Original AI-generated editorial image, owned outright",
     "evidence": "Created for RestockRally on 20 Nov 2026 from image bank. Not a product photo and not a third-party image. No logos or text. Labeled AI-generated on the page."
   },
+  "/assets/news/whitaker-group-adidas-campus-00s-do-not-duplicate-dash-grey-la6870-november-20-960.webp": {
+    "licence": "Original AI-generated editorial image, owned outright",
+    "evidence": "Smaller WebP of the site's own Whitaker Campus 00s image, already published on the story. sha256 01d41590cac05041b74a7d525857394d1e9d01af8ff5924427dabf04680b1010. Not a product photo and not a third-party image. Labeled AI-generated on the page."
+  },
+  "/assets/news/adidas-ae-3-lucid-pink-where-to-buy-320.webp": {
+    "licence": "Original AI-generated editorial image, owned outright",
+    "evidence": "Small thumbnail WebP of the site's own AE 3 Lucid Pink image, already published in story modules. sha256 cf8e3bc02a80fe840d30fd66f6a9edb5afcbb4fed28a25c2dd8608bbdd3e612c. Not a product photo and not a third-party image."
+  },
+  "/assets/news/adidas-don-issue-8-solar-turbo-ki9285-november-21-2026-320.webp": {
+    "licence": "Original AI-generated editorial image, owned outright",
+    "evidence": "Small thumbnail WebP of the site's own D.O.N. Issue 8 image, already published in story modules. sha256 2645e58357f29928014fcb2bc12fe85c68a25aba95c0af3874f84339b826f6d8. Not a product photo and not a third-party image."
+  },
+  "/assets/news/pharrell-adidas-virginia-adistar-jellyfish-kh6728-sneakersnstuff-november-21-320.webp": {
+    "licence": "Original AI-generated editorial image, owned outright",
+    "evidence": "Small thumbnail WebP of the site's own Pharrell Jellyfish image, already published in story modules. sha256 feac5e5aaad4de384b8c46187d3c1473d9cc1312bfe362fee2e4d64c102f00c3. Not a product photo and not a third-party image."
+  },
+  "/assets/news/shoe-gallery-adidas-adizero-evo-sl-thinking-of-you-320.webp": {
+    "licence": "Original AI-generated editorial image, owned outright",
+    "evidence": "Small thumbnail WebP of the site's own Shoe Gallery image, already published in story modules. sha256 227a16a864a22d61946d62be2f41f68e58926e72c18c3daaad864303e2a8ed72. Not a product photo and not a third-party image."
+  },
   "/assets/news/adidas-don-issue-8-solar-turbo-ki9285-november-21-2026.jpg": {
     "licence": "Original AI-generated editorial image, owned outright",
     "evidence": "Created for RestockRally on 21 Nov 2026 from image bank. Not a product photo and not a third-party image. No logos or text. Labeled AI-generated on the page."
@@ -258,5 +278,9 @@
   "/assets/news/pharrell-adidas-virginia-adistar-jellyfish-kh6728-sneakersnstuff-november-21.jpg": {
     "licence": "Original AI-generated editorial image, owned outright",
     "evidence": "Created for RestockRally on 21 Nov 2026 from image bank. Not a product photo and not a third-party image. No logos or text. Labeled AI-generated on the page."
+  },
+  "/assets/news/unheardof-adidas-adistar-control-5-doggy-runner-december-5-cincinnati-185-piggyback-shock-drop.jpg": {
+    "licence": "Original AI-generated editorial image, owned outright",
+    "evidence": "Already published on restockrally.com with the 5 December 2026 Doggy Runner story. The page labels it AI-generated. Not a product photo and not a third-party image. sha256 084e0bbd1b81f42c66da6f353f9d8233e353db5db5367de20a2c4eba86aba81d. Brought into the repo so the next build keeps the same picture."
   }
 }
