@@ -1,38 +1,26 @@
-/* RestockRally cookie banner for Google Analytics (Consent Mode v2).
-   The Google tag is downloaded only after "Accept". Reject and no choice
-   do not load gtag.js and do not send a cookieless hit. The choice is kept
-   in localStorage. Any element with data-consent-open reopens the banner. */
+/* RestockRally cookie banner for Google Analytics (Consent Mode v2, advanced).
+   gtag.js is loaded from the page head on every visit. This file only stores
+   the choice and updates analytics_storage. Ads storage stays denied.
+   Keys: rr-analytics-consent, and mtm-analytics-consent (shared with the
+   network GA test). A stored Reject in either key wins. Any element with
+   data-consent-open reopens the banner. */
 (function () {
   var KEY = "rr-analytics-consent";
-  var KEY2 = "mtm-analytics-consent"; /* shared key read by the network GA test */
+  var KEY2 = "mtm-analytics-consent";
   function read() {
-    try { return localStorage.getItem(KEY) || localStorage.getItem(KEY2); } catch (e) { return null; }
+    try {
+      var a = localStorage.getItem(KEY);
+      var b = localStorage.getItem(KEY2);
+      if (a === "denied" || b === "denied") return "denied";
+      if (a === "granted" || b === "granted") return "granted";
+      return null;
+    } catch (e) { return null; }
   }
   function save(v) {
     try { localStorage.setItem(KEY, v); localStorage.setItem(KEY2, v); } catch (e) {}
   }
   function gtagSafe() {
     if (typeof window.gtag === "function") window.gtag.apply(null, arguments);
-  }
-  function loadGa() {
-    if (window.__rrGaLoaded) return;
-    var id = window.__rrGaId;
-    if (!id || /^G-X+$/.test(id)) return;
-    window.__rrGaLoaded = true;
-    window.dataLayer = window.dataLayer || [];
-    if (typeof window.gtag !== "function") window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("set", "ads_data_redaction", true);
-    window.gtag("set", "url_passthrough", false);
-    window.gtag("consent", "update", { analytics_storage: "granted" });
-    window.gtag("js", new Date());
-    window.gtag("config", id, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false
-    });
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
-    document.head.appendChild(s);
   }
   function clearGaCookies() {
     var host = location.hostname.replace(/^www\./, "");
@@ -66,7 +54,7 @@
   }
   function choose(v) {
     save(v);
-    if (v === "granted") loadGa();
+    if (v === "granted") gtagSafe("consent", "update", { analytics_storage: "granted" });
     else {
       gtagSafe("consent", "update", { analytics_storage: "denied" });
       clearGaCookies();
@@ -81,8 +69,10 @@
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "Cookie choices");
     box.innerHTML =
-      '<div class="in"><p>We use Google Analytics cookies to count visits, only if you accept. ' +
-      'The Google script loads only after Accept. Cloudflare Web Analytics (cookieless) runs either way. ' +
+      '<div class="in"><p>We use Google Analytics to count visits. The script loads on every visit. ' +
+      'In the EEA, the UK, and Switzerland, analytics cookies are set only after Accept. ' +
+      'Elsewhere, analytics is on unless you click Reject. ' +
+      'Cloudflare Web Analytics (cookieless) runs either way. ' +
       '<a href="/privacy/#google-analytics">Privacy Policy</a></p>' +
       '<div class="b"><button type="button" class="acc">Accept</button>' +
       '<button type="button" class="rej">Reject</button></div></div>';
@@ -98,8 +88,7 @@
   function init() {
     ensureStyle();
     var v = read();
-    if (v === "granted") loadGa();
-    else if (v !== "denied") show(false);
+    if (v !== "granted" && v !== "denied") show(false);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
