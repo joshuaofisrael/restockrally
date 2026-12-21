@@ -4,8 +4,9 @@ from data import SITE, RELEASES, RESTOCKS
 from articles import ARTICLES
 from guides_2026_11_12 import GUIDES_1112
 from guides_where_2026_11_12 import GUIDES_WHERE_1112
+from guides_evergreen_2026_12 import GUIDES_DEC
 from related import RELATED
-ARTICLES=ARTICLES+GUIDES_1112+GUIDES_WHERE_1112
+ARTICLES=ARTICLES+GUIDES_1112+GUIDES_WHERE_1112+GUIDES_DEC
 import sys, subprocess, legal_gate
 # Legal hold gate layer 1: a flagged article is never rendered (saved as HOLD_REVIEW draft + queue.jsonl instead).
 ARTICLES=[a for a in ARTICLES if legal_gate.gate_article(a)]
@@ -58,7 +59,7 @@ def chrome(body,path):
 <main id="main" tabindex="-1"><div class="wrap">{body}</div></main>
 <footer class="site-footer"><div class="road-line" aria-hidden="true"></div><div class="wrap footer-grid">
 <nav aria-label="Coverage"><h2>Coverage</h2><ul><li><a href="/releases/">Release Calendar</a></li><li><a href="/restocks/">Restocks</a></li><li><a href="/raffles/">Raffles</a></li><li><a href="/guides/">Guides</a></li><li><a href="/brands/">Brands</a></li><li><a href="/style-codes/">Style code lookup</a></li><li><a href="/news/">News</a></li></ul></nav>
-<nav aria-label="Company links"><h2>{N}</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/sources-ethics/">Sources &amp; Ethics</a></li><li><a href="/corrections/">Corrections</a></li></ul></nav>
+<nav aria-label="Company links"><h2>{N}</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/sources-ethics/">Sources &amp; Ethics</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/corrections/">Corrections</a></li></ul></nav>
 <nav aria-label="Legal and feeds"><h2>Legal and feeds</h2><ul><li><a href="/terms/">Terms</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/copyright/">Copyright &amp; DMCA</a></li><li><a href="/image-policy/">Image policy</a></li><li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li><li><button type="button" class="consent-link" data-consent-open="1">Cookie choices</button></li><li><a href="/feed.xml">RSS</a></li></ul></nav>
 </div></footer><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "eac63f2b5dbc4539a2d95249baab6472"}}'></script></body></html>"""
 # AdSense low-value-content fix (20 Nov 2026): thin release-data pages listed in src/thin-noindex.txt
@@ -325,7 +326,7 @@ for a in ART:
         modified,mod_label,lastmod=published,label,a["date"]
     fig=""
     if a.get("image"):
-        fig=f'<figure class="story-figure"><img src="{e(a["image"])}" alt="{e(a.get("image_alt") or a["title"])}" width="1280" height="720"><figcaption>AI-generated image. <a class="src" href="/image-policy/">Source</a></figcaption></figure>'
+        fig=f'<figure class="story-figure"><img src="{e(a["image"])}" alt="{e(a.get("image_alt") or a["title"])}" width="1280" height="720"><figcaption>{e(a.get("image_alt") or a["title"])}. <a class="src" href="/image-policy/">Source</a></figcaption></figure>'
     prose=a["body"]
     if len(re.findall(r'href="(/[^"]+)"',prose))<3: prose=autolink(prose,a)
     reads=pick_related(a)
@@ -346,7 +347,8 @@ GUIDE_GROUPS=[("Raffles, draws and drops",["how-online-sneaker-raffles-work","ho
  ("Restocks and where to buy",["what-is-a-sneaker-restock-and-how-to-catch-one","how-restocks-work-at-nike-foot-locker-and-finish-line","air-jordan-4-bred-2026-where-to-buy","air-jordan-11-green-screen-where-to-buy","adidas-ae-3-lucid-pink-where-to-buy"]),
  ("Sizing and fit",["nike-sizing-by-model","adidas-shoe-size-chart-us-uk-eu","new-balance-shoe-widths-explained","nike-kids-shoe-sizes-c-and-y-explained"]),
  ("Authenticity and style codes",["how-stockx-and-goat-verify-sneakers","how-to-check-a-nike-box-label-for-authenticity","nike-style-code-lookup"]),
- ("Returns and shipping",["can-you-return-snkrs-launch-sneakers-nike-terms-of-sale","shipping-delays-mail-order-rule"])]
+ ("Returns and shipping",["can-you-return-snkrs-launch-sneakers-nike-terms-of-sale","shipping-delays-mail-order-rule"]),
+ ("Drop morning, fakes, fees and sizing",["how-sneaker-drops-and-raffles-work","how-to-check-sneakers-before-you-buy","sneaker-resale-fees-stockx-goat-ebay","nike-adidas-new-balance-sizing-compared"])]
 _BY={a["slug"]:a for a in ART}
 def guide_li(sl):
     a=_BY.get(sl)
@@ -373,8 +375,10 @@ write("/",N,"Fast sneaker release calendar, restock log and raffle guide with pr
 def page(path,title,desc,body,legal=False,index=True):
     if legal: body+=f'<p class="legal-line">{LEGAL}</p>'
     write(path,title,desc,f'<article class="page-body"><h1>{title}</h1>{body}</article>',index=index)
-page("/about/","About "+N,"About "+N+", a sneaker release and restock news site.",f"<p>{N} tracks sneaker release dates, restocks and raffles with one rule: every date, price and claim links to its source. We favor brand pages first, then credited release calendars and reporting.</p><p>We built the site to load fast on a phone, so you can check a drop in seconds. Questions or tips? <a href='/contact/'>Contact us</a>.</p>")
-page("/contact/","Contact Us","Contact the "+N+" desk with tips, corrections or questions.",f"""<p>Send a tip, a correction or a question. We read every message.</p>
+from trust_pages_2026_12 import ABOUT, EDITORIAL, CONTACT_INTRO
+page("/about/","About "+N,"Who "+N+" is for, how stories are researched, and how pages are updated.", ABOUT)
+page("/editorial-policy/","Editorial policy","How "+N+" sources, corrects and labels sneaker news.", EDITORIAL)
+page("/contact/","Contact Us","Contact the "+N+" desk with tips, corrections or questions.",f"""{CONTACT_INTRO}
 <form class="contact-form" action="{SITE['contact_endpoint']}" method="POST" id="cf">
 <input type="hidden" name="_subject" value="{N} contact form"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="{U}/contact/thanks/">
 <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
