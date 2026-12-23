@@ -5,6 +5,7 @@ from articles import ARTICLES
 from guides_2026_11_12 import GUIDES_1112
 from guides_where_2026_11_12 import GUIDES_WHERE_1112
 from related import RELATED
+import size_charts
 ARTICLES=ARTICLES+GUIDES_1112+GUIDES_WHERE_1112
 import sys, subprocess, legal_gate
 # Legal hold gate layer 1: a flagged article is never rendered (saved as HOLD_REVIEW draft + queue.jsonl instead).
@@ -37,7 +38,7 @@ def stamp(a):
 LEGAL=f"© {Y} Joshua Israel Ventures LLC. All rights reserved. {N} is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company."
 pages=[]
 ORG={"@type":"NewsMediaOrganization","@id":U+"/#org","name":N,"url":U+"/","logo":{"@type":"ImageObject","url":U+"/assets/logo.svg"},"parentOrganization":{"@type":"Organization","name":"Joshua Israel Ventures LLC"}}
-NAV=[("/releases/","Release Calendar"),("/restocks/","Restocks"),("/raffles/","Raffles"),("/guides/","Guides"),("/news/","News")]
+NAV=[("/releases/","Release Calendar"),("/restocks/","Restocks"),("/raffles/","Raffles"),("/guides/","Guides"),("/size-converter/","Size converter"),("/news/","News")]
 def head(title,desc,path,ld,image=None):
     t=f"{title} | {N}" if path!="/" else f"{N}: {SITE['tagline']}"
     card="summary_large_image" if image else "summary"
@@ -57,7 +58,7 @@ def chrome(body,path):
 <nav class="topics" aria-label="Sections"><div class="wrap"><ul class="topic-list">{nav}</ul></div></nav><div class="road-line" aria-hidden="true"></div></header>
 <main id="main" tabindex="-1"><div class="wrap">{body}</div></main>
 <footer class="site-footer"><div class="road-line" aria-hidden="true"></div><div class="wrap footer-grid">
-<nav aria-label="Coverage"><h2>Coverage</h2><ul><li><a href="/releases/">Release Calendar</a></li><li><a href="/restocks/">Restocks</a></li><li><a href="/raffles/">Raffles</a></li><li><a href="/guides/">Guides</a></li><li><a href="/brands/">Brands</a></li><li><a href="/style-codes/">Style code lookup</a></li><li><a href="/news/">News</a></li></ul></nav>
+<nav aria-label="Coverage"><h2>Coverage</h2><ul><li><a href="/releases/">Release Calendar</a></li><li><a href="/restocks/">Restocks</a></li><li><a href="/raffles/">Raffles</a></li><li><a href="/guides/">Guides</a></li><li><a href="/size-converter/">Size converter</a></li><li><a href="/brands/">Brands</a></li><li><a href="/style-codes/">Style code lookup</a></li><li><a href="/news/">News</a></li></ul></nav>
 <nav aria-label="Company links"><h2>{N}</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/sources-ethics/">Sources &amp; Ethics</a></li><li><a href="/corrections/">Corrections</a></li></ul></nav>
 <nav aria-label="Legal and feeds"><h2>Legal and feeds</h2><ul><li><a href="/terms/">Terms</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/copyright/">Copyright &amp; DMCA</a></li><li><a href="/image-policy/">Image policy</a></li><li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li><li><button type="button" class="consent-link" data-consent-open="1">Cookie choices</button></li><li><a href="/feed.xml">RSS</a></li></ul></nav>
 </div></footer><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "eac63f2b5dbc4539a2d95249baab6472"}}'></script></body></html>"""
@@ -97,6 +98,7 @@ for r in REL:
 <h1>{e(r['name'])}</h1><p class="dek">Releases {nice(r['date'])} at ${r['price']} retail (US), according to <a href="{e(r['src'][1])}">{e(r['src'][0])}</a>.</p>
 <dl class="facts"><div><dt>Release date</dt><dd>{nice(r['date'])}</dd></div><div><dt>Retail price</dt><dd>${r['price']}</dd></div><div><dt>Style code</dt><dd>{e(r['sku'])}</dd></div><div><dt>Brand</dt><dd>{e(r['brand'])}</dd></div></dl>
 <p class="small">Find any pair by its code in our <a href="/style-codes/">sneaker style code index</a>{(' or read <a href="/news/nike-style-code-lookup/">how to look up a Nike style code</a>') if r['brand'] in ('Nike','Jordan') else ''}.</p>
+<p class="size-note">Need a size before the drop? Compare Nike, adidas and New Balance lengths in the <a href="/size-converter/">size converter</a>. Charts give length; individual models still vary in fit.</p>
 <aside class="buy-box" aria-labelledby="wtb"><h2 id="wtb">Where to buy</h2><ul>{buy}</ul><p class="small">Links go to the official retailer. Dates, prices and stock can change; the retailer's page has the final word. We do not sell shoes. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p></aside>
 <section class="sources"><h2>Source</h2><ol><li><a href="{e(r['src'][1])}">{e(r['src'][0])}</a></li></ol></section>
 <p><a href="/releases/">Back to the release calendar</a></p></article>"""
@@ -117,7 +119,7 @@ cal=f"""<h1>Sneaker release calendar</h1><p class="dek">Upcoming sneaker release
 <label>Max price <select id="f-price"><option value="">Any</option><option>150</option><option>200</option><option>250</option></select></label>
 <label>Sort <select id="f-sort"><option value="date">Date</option><option value="price">Price</option></select></label></form>
 <p id="count" class="small" aria-live="polite">{len(REL)} releases</p><ul class="rel-list" id="rel-list">{''.join(relrow(r) for r in REL)}</ul>
-<p class="small">Sources: retail prices and dates come from the brand's own pages where available, and otherwise from the release calendars credited on each shoe page.</p><script src="/assets/calendar.js" defer></script>"""
+<p class="small">Sources: retail prices and dates come from the brand's own pages where available, and otherwise from the release calendars credited on each shoe page. Check length on the <a href="/size-converter/">size converter</a> before a drop; model fit still varies.</p><script src="/assets/calendar.js" defer></script>"""
 write("/releases/","Sneaker release dates calendar","Fast, filterable sneaker release calendar: dates, retail prices and style codes for Nike, Jordan, adidas and more, with where to buy links.",cal,lastmod=NOW.date().isoformat())
 # style code index: one lookup table, every code links to its shoe page
 _codes=sorted(REL,key=lambda r:r["sku"].upper())
@@ -351,7 +353,7 @@ _BY={a["slug"]:a for a in ART}
 def guide_li(sl):
     a=_BY.get(sl)
     return f'<li class="story-card"><h3><a href="/news/{a["slug"]}/">{e(a["title"])}</a></h3><p>{e(a["description"])}</p></li>' if a else ""
-ghub="<h1>Sneaker guides</h1><p class='dek'>Evergreen how-to pages for buying sneakers at retail: how raffles and drops work, where restocks come from, sizing by brand, and how resale platforms check pairs. Every guide cites the brand or store's own pages.</p>"
+ghub="<h1>Sneaker guides</h1><p class='dek'>Evergreen how-to pages for buying sneakers at retail: how raffles and drops work, where restocks come from, sizing by brand, and how resale platforms check pairs. Every guide cites the brand or store's own pages.</p><p class='size-note'>Compare Nike, adidas and New Balance lengths in the <a href='/size-converter/'>size converter</a>. Save a size on this device, or copy a conversion card before a drop.</p>"
 for gname,sls in GUIDE_GROUPS:
     lis="".join(guide_li(x) for x in sls)
     if lis: ghub+=f"<section><h2 class='section-title'>{e(gname)}</h2><ul class='story-grid'>{lis}</ul></section>"
@@ -361,7 +363,7 @@ write("/guides/","Sneaker guides: raffles, restocks, sizing and authenticity","H
 import hubs
 BRAND_LIST=hubs.build_hubs(ART,REL,write,e,relrow,stamp,NOW.date().isoformat(),U)
 HOME_BRANDS=" · ".join(f'<a href="/brands/{b["slug"]}/">{e(b["name"])}</a>' for b in BRAND_LIST)
-HOME_GUIDES="".join(f'<li><a href="/news/{x}/">{e(_BY[x]["title"])}</a></li>' for x in ["how-online-sneaker-raffles-work","what-is-a-sneaker-restock-and-how-to-catch-one","nike-sizing-by-model","adidas-shoe-size-chart-us-uk-eu","new-balance-shoe-widths-explained","how-stockx-and-goat-verify-sneakers"] if x in _BY)
+HOME_GUIDES='<li><a href="/size-converter/">Sneaker size converter: Nike, adidas and New Balance</a></li>'+"".join(f'<li><a href="/news/{x}/">{e(_BY[x]["title"])}</a></li>' for x in ["how-online-sneaker-raffles-work","what-is-a-sneaker-restock-and-how-to-catch-one","nike-sizing-by-model","adidas-shoe-size-chart-us-uk-eu","new-balance-shoe-widths-explained","how-stockx-and-goat-verify-sneakers"] if x in _BY)
 today=NOW.date().isoformat(); up=[r for r in REL if r["date"]>=today][:8]
 home=f"""<section class="hero"><h1 class="visually-hidden">{N}</h1><p class="hero-kicker">Release dates, restocks and raffles</p><p class="hero-lead">The fastest way to see what drops next, what it costs and where to buy it.</p><p><a class="buy-btn" href="/releases/">Open the release calendar</a></p></section>
 <section aria-labelledby="up"><h2 id="up" class="section-title">Dropping next</h2><ul class="rel-list">{''.join(relrow(r) for r in up)}</ul><p><a href="/releases/">Full calendar</a></p></section>
@@ -390,6 +392,7 @@ page("/image-policy/","Image policy","Where the pictures on "+N+" come from.",f"
 page("/disclaimer/","Disclaimer","Disclaimer for "+N+".",f"<p>{N} publishes news and information about sneaker releases, restocks and raffles. It is not purchasing, financial or resale advice. Dates, prices, sizes and stock come from cited sources and can change at any time; always confirm with the retailer. {N} is independent and is not affiliated with or endorsed by Nike, Jordan Brand, adidas or any other brand or retailer mentioned. Product names and trademarks belong to their owners.</p>",legal=True)
 page("/copyright/","Copyright & DMCA","Copyright and DMCA policy for "+N+".",f"<p>We write original text. News images are original editorial pictures made for this site and are AI-generated; each links to our <a href='/image-policy/'>image policy</a>. They are not photographs of a product, and we do not use third-party photos. If you believe content on {N} infringes your copyright, send a notice through our <a href='/contact/'>contact form</a> with: your contact details, the work you claim is infringed, the URL of the material, a statement of good faith belief that the use is not authorized, a statement that the notice is accurate and that you are the owner or authorized to act, and your signature. We remove material promptly on a valid notice and may restore it on a valid counter notice.</p>",legal=True)
 page("/affiliate-disclosure/","Affiliate Disclosure","Affiliate and advertising disclosure for "+N+".",f"<p>{N} may earn a commission when you buy through some retailer links on this site, at no extra cost to you. Right now our where to buy links are plain links to official retailers. When a link becomes an affiliate link, this page and the link label will say so. Commissions never decide what we cover or how we rank releases.</p>",legal=True)
+write("/size-converter/","Sneaker size converter: Nike, adidas and New Balance","Compare Nike, adidas and New Balance sizes from foot length or a known brand size. Official charts, width notes, and the Nike box CM versus foot length.",size_charts.page_body(),[{"@type":"WebApplication","name":"Sneaker size converter","url":U+"/size-converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":U+"/#org"}}],lastmod=size_charts.CHECKED)
 write("/404.html","Page not found","Page not found.","<h1>Page not found</h1><p>Try the <a href='/releases/'>release calendar</a> or the <a href='/'>homepage</a>.</p>",index=False)
 # seo files
 sm="".join(f"<url><loc>{U}{p}</loc><lastmod>{lm}</lastmod></url>" for p,lm in pages)
@@ -399,7 +402,7 @@ open(f"{OUT}/robots.txt","w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for
 open(f"{OUT}/ads.txt","w").write("")  # AdSense detached 21 Nov 2026 until the account is approved (see seo-central/site-seo-rules.md). Do not re-add.
 open(f"{OUT}/{SITE['indexnow_key']}.txt","w").write(SITE["indexnow_key"])
 open(f"{OUT}/CNAME","w").write("restockrally.com\n"); open(f"{OUT}/.nojekyll","w").write("")
-open(f"{OUT}/llms.txt","w").write(f"# {N}\n\n> {SITE['tagline']}. Sourced sneaker release dates, restocks and raffles.\n\n## Key pages\n- [Release calendar]({U}/releases/)\n- [Restocks]({U}/restocks/)\n- [Raffles]({U}/raffles/)\n- [Guides]({U}/guides/)\n- [Brand hubs]({U}/brands/)\n- [Sneaker style code lookup]({U}/style-codes/)\n- [Nike]({U}/brands/nike/)\n- [Jordan]({U}/brands/jordan/)\n- [adidas]({U}/brands/adidas/)\n- [New Balance]({U}/brands/new-balance/)\n- [News]({U}/news/)\n- [Sources & Ethics]({U}/sources-ethics/)\n\n## Articles\n"+"".join(f"- [{a['title']}]({U}/news/{a['slug']}/): {a['description']}\n" for a in ART))
+open(f"{OUT}/llms.txt","w").write(f"# {N}\n\n> {SITE['tagline']}. Sourced sneaker release dates, restocks and raffles.\n\n## Key pages\n- [Release calendar]({U}/releases/)\n- [Restocks]({U}/restocks/)\n- [Raffles]({U}/raffles/)\n- [Guides]({U}/guides/)\n- [Sneaker size converter]({U}/size-converter/)\n- [Brand hubs]({U}/brands/)\n- [Sneaker style code lookup]({U}/style-codes/)\n- [Nike]({U}/brands/nike/)\n- [Jordan]({U}/brands/jordan/)\n- [adidas]({U}/brands/adidas/)\n- [New Balance]({U}/brands/new-balance/)\n- [News]({U}/news/)\n- [Sources & Ethics]({U}/sources-ethics/)\n\n## Articles\n"+"".join(f"- [{a['title']}]({U}/news/{a['slug']}/): {a['description']}\n" for a in ART))
 items="".join(f"<item><title>{e(a['title'])}</title><link>{U}/news/{a['slug']}/</link><guid>{U}/news/{a['slug']}/</guid><pubDate>{pub_dt(a).strftime('%a, %d %b %Y %H:%M:%S +0000')}</pubDate><description>{e(a['description'])}</description></item>" for a in ART)
 open(f"{OUT}/feed.xml","w").write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{N}</title><link>{U}/</link><description>{SITE["tagline"]}</description>{items}</channel></rss>')
 # Legal hold gate layer 2: full-site backstop. If any built page is held, put docs/ back to the last committed version and fail.
