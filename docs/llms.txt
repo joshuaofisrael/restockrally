@@ -7,6 +7,7 @@
 - [Restocks](https://restockrally.com/restocks/)
 - [Raffles](https://restockrally.com/raffles/)
 - [Guides](https://restockrally.com/guides/)
+- [Sneaker size converter](https://restockrally.com/size-converter/)
 - [Brand hubs](https://restockrally.com/brands/)
 - [Sneaker style code lookup](https://restockrally.com/style-codes/)
 - [Nike](https://restockrally.com/brands/nike/)

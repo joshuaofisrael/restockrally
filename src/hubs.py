@@ -33,7 +33,7 @@ def build_hubs(ART, REL, write, e, relrow, stamp, today, U):
         news = [a for a in news if a["slug"] not in gslugs and a.get("category") != "Guides"]
         up = [r for r in REL if r["brand"] in b["rel"] and r["date"] >= today]
         rel_html = f'<ul class="rel-list">{"".join(relrow(r) for r in up[:12])}</ul><p><a href="/releases/">Full release calendar</a></p>' if up else '<p>No upcoming dates for this brand are on our <a href="/releases/">release calendar</a> right now.</p>'
-        g_html = "".join(f'<li><a href="/news/{g["slug"]}/">{e(g["title"])}</a></li>' for g in guides)
+        g_html = '<li><a href="/size-converter/">Sneaker size converter: Nike, adidas and New Balance</a></li>' + "".join(f'<li><a href="/news/{g["slug"]}/">{e(g["title"])}</a></li>' for g in guides)
         n_html = "".join(f'<li class="story-card"><p class="story-kicker"><span class="chip">{e(a["category"])}</span> <time datetime="{stamp(a)[0]}">{e(stamp(a)[1])}</time></p><h3><a href="/news/{a["slug"]}/">{e(a["title"])}</a></h3><p>{e(a["description"])}</p></li>' for a in news)
         body = f"""<h1>{e(b['name'])} sneaker releases, restocks and news</h1><p class="dek">{b['intro']}</p>
 <section aria-labelledby="up"><h2 id="up" class="section-title">Upcoming {e(b['name'])} releases</h2>{rel_html}</section>

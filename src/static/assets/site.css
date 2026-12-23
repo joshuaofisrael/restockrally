@@ -66,3 +66,22 @@ select,input,textarea{font:inherit;padding:.5rem;border:2px solid var(--muted);b
 .next-read-list img{width:5.25rem;height:3rem}}
 /* style code index */
 .table-wrap{overflow-x:auto}.sc-table{width:100%;border-collapse:collapse;font-size:.95rem}.sc-table th,.sc-table td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid rgba(127,127,127,.25);vertical-align:top}.sc-table code{font-weight:600;white-space:nowrap}#sc-q{padding:.45rem .6rem;min-width:min(22rem,100%)}
+/* size converter */
+.tool-page{max-width:56rem}.tool-page h2{margin-top:1.8rem}.tool-page h3{margin:1.2rem 0 .4rem;font-size:1.05rem}
+.size-tool{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;margin:1.2rem 0}
+.size-tool fieldset{border:0;margin:0 0 1rem;padding:0}.size-tool legend{font-family:var(--sans);font-weight:700;margin-bottom:.4rem}
+.choice-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;font-family:var(--sans)}
+.choice-row label{display:flex;align-items:center;gap:.4rem;min-height:44px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem}
+.tool-grid[hidden],.size-results[hidden],.share-card[hidden]{display:none}
+.tool-grid label{display:block;font-family:var(--sans);font-weight:600;margin-bottom:.25rem}
+.tool-grid input,.tool-grid select{width:100%}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 .4rem}
+.buy-btn.secondary{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.buy-btn.secondary:hover{background:#f3f4f6}
+.brand-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}
+.brand-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1rem}
+.brand-card h3{margin:0 0 .3rem}.brand-size{font-family:var(--sans);font-size:1.6rem;font-weight:800;margin:.2rem 0}
+.share-card{background:#FEF9C3;border:2px solid var(--ink);border-radius:6px;padding:1rem 1.1rem;margin:1.2rem 0}
+.share-card pre{white-space:pre-wrap;font-family:var(--sans);font-size:.95rem;margin:.4rem 0 0}
+.size-note{background:var(--card);border-left:4px solid var(--gold);padding:.7rem 1rem;margin:1rem 0}
