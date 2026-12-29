@@ -1,6 +1,6 @@
 import os, json, html, re, shutil, datetime
 from zoneinfo import ZoneInfo
-from data import SITE, RELEASES, RESTOCKS
+from data import SITE, RELEASES, RESTOCKS, RESTOCKS_LATER, RESTOCK_STORIES, RELEASE_STORIES
 from articles import ARTICLES
 from guides_2026_11_12 import GUIDES_1112
 from guides_where_2026_11_12 import GUIDES_WHERE_1112
@@ -87,7 +87,19 @@ def write(path,title,desc,body,ld=None,index=True,lastmod=None,image=None):
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 shutil.copytree(os.path.join(os.path.dirname(__file__),"static"),OUT,dirs_exist_ok=True)
 REL=[dict(name=r[0],brand=r[1],date=r[2],price=r[3],sku=r[4],buy=r[5],src=r[6],slug=slug(r[0].replace("(Women's)","womens"))) for r in RELEASES]
+# Confirmed dates on article dicts fill the calendar when the pair is not already a RELEASES row.
+_SEEN_SKU={r["sku"] for r in REL}
+for a in ARTICLES:
+    c=a.get("calendar") or {}
+    if not c.get("confirmed") or not all(c.get(k) for k in ("name","brand","date","price","sku","src")): continue
+    if c["sku"] in _SEEN_SKU: continue
+    REL.append(dict(name=c["name"],brand=c["brand"],date=c["date"],price=c["price"],sku=c["sku"],buy=c.get("buy") or [("Nike SNKRS","https://www.nike.com/launch")],src=c["src"],slug=slug(c["name"].replace("(Women's)","womens")),story=a["slug"]))
+    _SEEN_SKU.add(c["sku"])
+_STORY_BY_SKU={s["sku"]:s["slug"] for s in RELEASE_STORIES if s.get("sku") and s.get("confirmed", True)}
+for r in REL:
+    if r["sku"] in _STORY_BY_SKU: r["story"]=_STORY_BY_SKU[r["sku"]]
 REL.sort(key=lambda r:r["date"])
+TODAY_ET=NOW.astimezone(ZoneInfo("America/New_York")).date().isoformat()
 def relrow(r):
     return f'<li class="rel" data-brand="{e(r["brand"])}" data-date="{r["date"]}" data-price="{r["price"]}"><time datetime="{r["date"]}">{datetime.date.fromisoformat(r["date"]).strftime("%b %-d")}</time><span class="rel-main"><a href="/shoes/{r["slug"]}/">{e(r["name"])}</a><span class="meta">{e(r["brand"])} · {e(r["sku"])}</span></span><span class="price">${r["price"]}</span></li>'
 # shoe pages
@@ -100,7 +112,7 @@ for r in REL:
 <aside class="buy-box" aria-labelledby="wtb"><h2 id="wtb">Where to buy</h2><ul>{buy}</ul><p class="small">Links go to the official retailer. Dates, prices and stock can change; the retailer's page has the final word. We do not sell shoes. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p></aside>
 <section class="sources"><h2>Source</h2><ol><li><a href="{e(r['src'][1])}">{e(r['src'][0])}</a></li></ol></section>
 <p><a href="/releases/">Back to the release calendar</a></p></article>"""
-    lm="2026-10-29" if r["date"]>="2026-10-29" and r["sku"] in ("A23933C-832","KK2813") else "2026-10-27"
+    lm="2026-12-29" if r["date"]>="2026-12-12" or r["sku"]=="HF0794-003" else ("2026-10-29" if r["date"]>="2026-10-29" and r["sku"] in ("A23933C-832","KK2813") else "2026-10-27")
     rtitle=f"{r['name']} ({r['sku']}) release date and price"
     if len(rtitle)>70: rtitle=f"{r['name']} ({r['sku']}) release date"
     if len(rtitle)>70: rtitle=f"{r['name']} ({r['sku']})"
@@ -108,17 +120,52 @@ for r in REL:
     ld=[{"@type":"Product","name":r["name"],"sku":r["sku"],"brand":{"@type":"Brand","name":r["brand"]},"releaseDate":r["date"]},
         {"@type":"NewsArticle","headline":rtitle,"description":rdesc,"datePublished":lm+"T00:00:00Z","dateModified":lm+"T00:00:00Z","mainEntityOfPage":U+"/shoes/"+r["slug"]+"/","author":{"@type":"Organization","name":N+" desk","url":U+"/about/"},"publisher":{"@id":U+"/#org"},"isBasedOn":[r["src"][1]]}]
     write(f"/shoes/{r['slug']}/",rtitle,rdesc,body,ld,lastmod=lm)
-# calendar
+# calendar: today and later stay in Coming up; earlier drops move to the archive.
 brands=sorted({r["brand"] for r in REL})
 opts="".join(f'<option>{e(b)}</option>' for b in brands)
-cal=f"""<h1>Sneaker release calendar</h1><p class="dek">Upcoming sneaker release dates with retail prices and style codes. Filter by brand, date and price. Every row links to a shoe page with a where to buy box and its source.</p>
+UPCOMING=[r for r in REL if r["date"]>=TODAY_ET]
+ARCHIVE=sorted([r for r in REL if r["date"]<TODAY_ET], key=lambda r:r["date"], reverse=True)
+def _archive_span():
+    if not ARCHIVE: return ""
+    a=datetime.date.fromisoformat(ARCHIVE[-1]["date"]); b=datetime.date.fromisoformat(ARCHIVE[0]["date"])
+    return a.strftime("%b %-d")+" to "+b.strftime("%b %-d")
+if UPCOMING:
+    up_note=f'<p class="small">{len(UPCOMING)} confirmed drop{"s" if len(UPCOMING)!=1 else ""} from today on. Each row links to a shoe page with the price, style code and source we checked.</p>'
+    up_list=''.join(relrow(r) for r in UPCOMING)
+else:
+    up_note='<p class="small">No upcoming drops with a confirmed date are on the calendar right now. The archive below keeps every earlier drop, with its price and style code.</p>'
+    up_list=""
+_ART_SLUGS={a["slug"] for a in ARTICLES}
+def _story_href(sl):
+    return f"/news/{sl}/" if sl in _ART_SLUGS else f"https://restockrally.com/news/{sl}/"
+# Keep the story links readable: name the pairs the site already reported.
+_story_labels={
+ "corteiz-nike-shox-r419-black-widow-snkrs-december-30-190-iq9951-002":"Corteiz x Nike Shox R419 Black Widow, December 30",
+ "well-off-forever-nike-air-dt-proto-92-off-noir-white-december-30-180-jf7593-100":"Well Off Forever x Nike Air DT Proto '92, December 30",
+ "air-jordan-14-retro-chartreuse-official-look-january-2027-215-ix0206-001":"Air Jordan 14 Chartreuse, January 9",
+ "air-jordan-12-obsidian-release-date-january-23-2027-215":"Air Jordan 12 Obsidian, January 23",
+ "air-jordan-3-red-flip-varsity-red-february-13-2027-215-ja7983-636-super-bowl-lxi":"Air Jordan 3 Red Flip, February 13",
+ "nike-air-foamposite-one-phoenix-suns-2027-february-19-240-iq0159-500-all-star-weekend":"Air Foamposite One Phoenix Suns, February 19",
+ "air-jordan-17-retro-college-blue-ja4259-100-february-19-2027-355-briefcase-all-star":"Air Jordan 17 College Blue, February 19",
+ "moma-air-jordan-1-high-og-black-pure-purple-march-20-2027-205-jf3014-003":"MoMA x Air Jordan 1 High OG, March 20",
+}
+story_html=""
+labs=[(s["slug"], _story_labels[s["slug"]]) for s in RELEASE_STORIES if s.get("confirmed", True) and s["slug"] in _story_labels]
+if labs:
+    story_html='<p class="small">Dated reports behind this list: '+" · ".join(f'<a href="{e(_story_href(sl))}">{e(lb)}</a>' for sl,lb in labs)+'. A story stays off the calendar until the date is confirmed.</p>'
+unconfirmed=f'<p class="small">The Air Jordan 11 Low IE "Doernbecher" story still lists a January 1 retailer date. Nike and Jordan Brand have not confirmed that day, so it is not on this calendar. <a href="{e(_story_href("air-jordan-11-low-ie-doernbecher-ix8191-922-january-1-2027-200-dollars"))}">Read the Doernbecher report</a>.</p>'
+cal=f"""<h1>Sneaker release calendar</h1><p class="dek">Sneaker drops from today on, with retail prices and style codes. Upcoming rows link to a shoe page and the source we checked. Earlier drops move to the archive below.</p>
 <form class="filters" id="filters" onsubmit="return false"><label>Brand <select id="f-brand"><option value="">All brands</option>{opts}</select></label>
 <label>From <input type="date" id="f-from"></label><label>To <input type="date" id="f-to"></label>
 <label>Max price <select id="f-price"><option value="">Any</option><option>150</option><option>200</option><option>250</option></select></label>
 <label>Sort <select id="f-sort"><option value="date">Date</option><option value="price">Price</option></select></label></form>
-<p id="count" class="small" aria-live="polite">{len(REL)} releases</p><ul class="rel-list" id="rel-list">{''.join(relrow(r) for r in REL)}</ul>
-<p class="small">Sources: retail prices and dates come from the brand's own pages where available, and otherwise from the release calendars credited on each shoe page.</p><script src="/assets/calendar.js" defer></script>"""
-write("/releases/","Sneaker release dates calendar","Fast, filterable sneaker release calendar: dates, retail prices and style codes for Nike, Jordan, adidas and more, with where to buy links.",cal,lastmod=NOW.date().isoformat())
+<h2>Coming up</h2>{up_note}<p id="count" class="small" aria-live="polite">{len(REL)} releases</p><ul class="rel-list" id="rel-list">{up_list}</ul>
+{story_html}{unconfirmed}
+<h2>Already released</h2><p class="small">These dates have passed. Each shoe page keeps the retail price, style code and source, and the style code index covers them too. Archive range: {_archive_span()}.</p><ul class="rel-list" id="rel-archive">{''.join(relrow(r) for r in ARCHIVE)}</ul>
+<p class="small">Sources: retail prices and dates come from the brand's own pages where available, and otherwise from the release calendars credited on each shoe page. Dates move, so the retailer's page has the final word.</p><script src="/assets/calendar.js" defer></script>"""
+_cal_desc="Upcoming sneaker release dates with retail prices and style codes, plus an archive of earlier drops since late October."
+_cal_ld=[{"@type":"CollectionPage","name":"Sneaker release calendar","url":U+"/releases/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":r["name"],"url":U+"/shoes/"+r["slug"]+"/"} for i,r in enumerate(UPCOMING)]}}]
+write("/releases/","Sneaker release dates calendar",_cal_desc,cal,_cal_ld,lastmod=TODAY_ET)
 # style code index: one lookup table, every code links to its shoe page
 _codes=sorted(REL,key=lambda r:r["sku"].upper())
 _rows="".join(f'<tr data-q="{e((r["sku"]+" "+r["name"]+" "+r["brand"]).lower())}"><td><code>{e(r["sku"])}</code></td><td><a href="/shoes/{r["slug"]}/">{e(r["name"])}</a></td><td>{e(r["brand"])}</td><td><time datetime="{r["date"]}">{nice(r["date"])}</time></td><td>${r["price"]}</td></tr>' for r in _codes)
@@ -129,9 +176,20 @@ _sc=f"""<h1>Sneaker style code lookup</h1><p class="dek">Type a style code (the 
 <p class="small">Codes, dates and prices come from the source cited on each shoe page. A code that is not listed here is not yet in our <a href="/releases/">release calendar</a>.</p>
 <script>document.getElementById("sc-q").addEventListener("input",function(){{var q=this.value.trim().toLowerCase();document.querySelectorAll("#sc-body tr").forEach(function(t){{t.hidden=q&&t.dataset.q.indexOf(q)<0;}});}});</script>"""
 write("/style-codes/","Sneaker style code lookup: find a shoe by SKU","Look up a sneaker by its style code or SKU: shoe name, brand, release date and retail price for every pair in our sourced release calendar.",_sc,[{"@type":"Dataset","name":"Sneaker style code index","description":"Style codes (SKUs) with shoe name, brand, release date and US retail price, each linked to a sourced shoe page.","url":U+"/style-codes/","creator":{"@id":U+"/#org"},"isAccessibleForFree":True}],lastmod=NOW.date().isoformat())
-# restocks
-rs="".join(f'<li class="rel"><time datetime="{d}">{datetime.date.fromisoformat(d).strftime("%b %-d")}</time><span class="rel-main"><strong>{e(n)}</strong><span class="meta">{e(w)}{" · "+e(k) if k else ""} · reported by <a href="{e(su)}">{e(sn)}</a></span></span><span class="price">{"$"+str(p) if p else "See retailer"}</span></li>' for n,d,w,p,k,(sn,su) in RESTOCKS)
-write("/restocks/","Sneaker restocks log","A sourced log of recent sneaker restocks: what came back, where, at what retail price, and who reported it.",f"<h1>Sneaker restocks</h1><p class='dek'>Recent restocks, newest first. Each entry links to the original report. Stock moves fast, so check the retailer right away.</p><ul class='rel-list'>{rs}</ul><p><a href='/news/october-2026-sneaker-restocks-nike-mind-air-bakin/'>Read the October restocks roundup</a></p>")
+# restocks: later verified returns first, then the full October log.
+def restock_li(n,d,w,p,k,src):
+    sn,su=src
+    return f'<li class="rel"><time datetime="{d}">{datetime.date.fromisoformat(d).strftime("%b %-d")}</time><span class="rel-main"><strong>{e(n)}</strong><span class="meta">{e(w)}{" · "+e(k) if k else ""} · reported by <a href="{e(su)}">{e(sn)}</a></span></span><span class="price">{"$"+str(p) if p else "See retailer"}</span></li>'
+LATER=sorted(RESTOCKS_LATER, key=lambda r:r[1], reverse=True)
+rs_later="".join(restock_li(*r) for r in LATER)
+rs="".join(restock_li(*r) for r in RESTOCKS)
+rs_home=rs_later+rs
+story_links=" · ".join(f'<a href="{e(h)}">{e(t)}</a>' for t,h in RESTOCK_STORIES)
+restock_body=f"""<h1>Sneaker restocks</h1><p class="dek">Verified restocks, newest first. Each entry links to the original report. Stock moves fast, so check the retailer right away.</p>
+<h2>Latest verified restocks</h2><p class="small">These are the newest restocks we could confirm after October. Later coverage: {story_links}.</p><ul class="rel-list">{rs_later}</ul>
+<h2>October 2026 log</h2><p class="small">The October log is kept in full. Its newest entry is 30 October 2026. Nothing in that list was removed.</p><ul class="rel-list">{rs}</ul>
+<p><a href="/news/october-2026-sneaker-restocks-nike-mind-air-bakin/">Read the October restocks roundup</a></p>"""
+write("/restocks/","Sneaker restocks log","Verified sneaker restocks after October, plus the full October log: what came back, where, the retail price, and who reported it.",restock_body,lastmod=TODAY_ET)
 write("/raffles/","Sneaker raffles and draws","How sneaker raffles and draws work, and the open raffles we have verified with the retailer.",
 """<h1>Sneaker raffles and draws</h1><p class="dek">We list a raffle only after we confirm it on the retailer's own page. There are no verified open raffles on this page right now.</p>
 <h2>How raffles work</h2><p>A raffle or draw lets you enter for the chance to buy a pair at retail. Retailers pick winners at random and charge only the winners. Nike runs many launches on the SNKRS app as timed draws. Enter only through the retailer's own site or app, never through a link that asks for a fee to enter.</p>
@@ -359,15 +417,15 @@ ghub+="<p>Browse by brand: <a href='/brands/nike/'>Nike</a>, <a href='/brands/jo
 _gl=[_BY[x]["date"] for _,sls in GUIDE_GROUPS for x in sls if x in _BY]
 write("/guides/","Sneaker guides: raffles, restocks, sizing and authenticity","How sneaker raffles, drops and restocks work, brand size charts, and how resale platforms verify pairs. Sourced evergreen guides.",ghub,[{"@type":"CollectionPage","name":"Sneaker guides","url":U+"/guides/"}],lastmod=max(_gl) if _gl else "2026-11-12")
 import hubs
-BRAND_LIST=hubs.build_hubs(ART,REL,write,e,relrow,stamp,NOW.date().isoformat(),U)
+BRAND_LIST=hubs.build_hubs(ART,REL,write,e,relrow,stamp,TODAY_ET,U)
 HOME_BRANDS=" · ".join(f'<a href="/brands/{b["slug"]}/">{e(b["name"])}</a>' for b in BRAND_LIST)
 HOME_GUIDES="".join(f'<li><a href="/news/{x}/">{e(_BY[x]["title"])}</a></li>' for x in ["how-online-sneaker-raffles-work","what-is-a-sneaker-restock-and-how-to-catch-one","nike-sizing-by-model","adidas-shoe-size-chart-us-uk-eu","new-balance-shoe-widths-explained","how-stockx-and-goat-verify-sneakers"] if x in _BY)
-today=NOW.date().isoformat(); up=[r for r in REL if r["date"]>=today][:8]
+today=TODAY_ET; up=[r for r in REL if r["date"]>=today][:8]
 home=f"""<section class="hero"><h1 class="visually-hidden">{N}</h1><p class="hero-kicker">Release dates, restocks and raffles</p><p class="hero-lead">The fastest way to see what drops next, what it costs and where to buy it.</p><p><a class="buy-btn" href="/releases/">Open the release calendar</a></p></section>
 <section aria-labelledby="up"><h2 id="up" class="section-title">Dropping next</h2><ul class="rel-list">{''.join(relrow(r) for r in up)}</ul><p><a href="/releases/">Full calendar</a></p></section>
 <section aria-labelledby="ln"><h2 id="ln" class="section-title">Latest news</h2><ul class="story-grid">{cards}</ul></section>
 <section aria-labelledby="gd"><h2 id="gd" class="section-title">Sneaker guides</h2><ul>{HOME_GUIDES}</ul><p><a href="/guides/">All guides</a> · Brand hubs: {HOME_BRANDS}</p></section>
-<section aria-labelledby="rs"><h2 id="rs" class="section-title">Recent restocks</h2><ul class="rel-list">{rs}</ul></section>"""
+<section aria-labelledby="rs"><h2 id="rs" class="section-title">Recent restocks</h2><ul class="rel-list">{rs_home}</ul><p><a href="/restocks/">Full restocks log</a></p></section>"""
 write("/",N,"Fast sneaker release calendar, restock log and raffle guide with prices, style codes and where to buy links. Every fact sourced.",home,[{"@type":"WebSite","name":N,"url":U+"/","publisher":{"@id":U+"/#org"}}],lastmod=NOW.date().isoformat())
 # static pages
 def page(path,title,desc,body,legal=False,index=True):

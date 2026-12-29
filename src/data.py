@@ -58,7 +58,51 @@ RELEASES += [
  ("Air Jordan 3 \"Not Nice\"","Jordan","2026-11-21",215,"IF4396-001",SNK,SIN),
  ("Air Jordan 3 \"Lola Bunny\" (GS)","Jordan","2026-11-21",155,"IZ1694-600",SNK,SIN),
  ("Air Jordan 4 OG \"Bred\"","Jordan","2026-11-27",230,"IX8180-001",SNK,SIN),
- ("Nike Air Foamposite Pro \"Dr. Doom\"","Nike","2026-11-27",240,"HF0794-003",SNK,SIN),
+ ("Nike Air Foamposite Pro \"Dr. Doom\"","Nike","2026-12-18",240,"HF0794-003",SNK,("Sneaker News: Dr. Doom Foamposite Pro, December 18","https://sneakernews.com/2026/11/09/dr-doom-nike-foamposite-pro-hf0794-003/")),
+]
+# 29 Dec 2026: December archive rows that the live calendar already listed, plus later December drops
+# the site reported. Dates, prices and style codes were rechecked against Nike, Sneaker News or the
+# retailer calendars cited on each row. The Foamposite Pro "Dr. Doom" date moved from 27 Nov to 18 Dec.
+RELEASES += [
+ ("Air Jordan 11 Retro OG \"Space Jam\"","Jordan","2026-12-12",235,"CT8012-900",[("Nike SNKRS","https://www.nike.com/launch"),("Nike.com","https://www.nike.com")],("Nike: Air Jordan 11 Space Jam release","https://www.nike.com/a/jordan-11-space-jam-release")),
+ ("Nike Kobe A.D. Protro \"Coals\"","Nike","2026-12-15",155,"IO8233-002",SNK,("Sneaker News: Kobe A.D. Protro Coals","https://sneakernews.com/2026/11/06/nike-kobe-ad-protro-coals-io8233-002/")),
+ ("Nike Kobe Air Force 1 Low Protro \"Coals\"","Nike","2026-12-15",150,"IV4920-001",SNK,("Hypebeast: Kobe Air Force 1 Low Protro Coals","https://hypebeast.com/2026/12/nike-kobe-air-force-1-low-protro-coals-iv4920-001-release-info")),
+ ("Nike Air Max 1000.3 \"Oat\"","Nike","2026-12-16",180,"JV2916-002",SNK,("Sneaker News: Air Max 1000.3 Oat","https://sneakernews.com/2026/12/04/zellerfeld-nike-air-max-1000-3-oat/")),
+ ("Air Jordan 4 \"Pink Thunder\" (Women's)","Jordan","2026-12-19",220,"HV0823-001",SNK,("Footwear News: Air Jordan 4 Pink Thunder","https://wwd.com/footwear-news/sneaker-news/air-jordan-4-retro-pink-thunder-release-date-hv0823-001-1239204500/")),
+ ("Air Jordan 8 \"Knicks\"","Jordan","2026-12-24",215,"IX8479-010",SNK,("Nike SNKRS: Air Jordan 8 Racer Blue and Safety Orange","https://www.nike.com/launch/t/air-jordan-8-racer-blue-and-safety-orange")),
+ ("Nike Kobe 6 Protro \"Coals\"","Nike","2026-12-25",190,"IO6261-001",[("Nike SNKRS product page","https://www.nike.com/launch/t/kobe-6-protro-black-and-venom-green")],("Nike SNKRS: Kobe 6 Protro Black and Venom Green","https://www.nike.com/launch/t/kobe-6-protro-black-and-venom-green")),
+]
+# Upcoming rows checked on Nike SNKRS on 29 Dec 2026, plus later dates the site reported and
+# Sneaker News or another credited calendar still lists with a day, price and style code.
+# Unconfirmed windows (January 1 Doernbecher, spring-only Jae Tips, Playoffs/Georgetown/Carmine
+# reports Jordan Brand had not confirmed) stay off this list.
+def _snkrs_up(t,u): return ([("Nike SNKRS product page",u)],("Nike SNKRS: "+t,u))
+RELEASES += [
+ ("Corteiz x Nike Shox R419 \"Black Widow\"","Nike","2026-12-30",190,"IQ9951-002",*_snkrs_up("Shox R419 x Corteiz Black and University Red","https://www.nike.com/launch/t/shox-r419-corteiz-black-and-university-red")),
+ ("Well Off Forever x Nike Air DT Proto '92 \"Off Noir and White\"","Nike","2026-12-30",180,"JF7593-100",*_snkrs_up("Air DT Proto 92 x Well Off Forever Off Noir and White","https://www.nike.com/launch/t/nike-air-dt-proto-92-well-off-forever-off-noir-and-white")),
+ ("Nike Blazy Canvas \"Baroque Brown\"","Nike","2027-01-08",105,"IZ5398-200",*_snkrs_up("Blazy Canvas Baroque Brown and Gum Medium Brown","https://www.nike.com/launch/t/blazy-canvas-baroque-brown-and-gum-medium-brown")),
+ ("Air Jordan 14 \"Chartreuse\"","Jordan","2027-01-09",215,"IX0206-001",*_snkrs_up("Air Jordan 14 Chartreuse","https://www.nike.com/launch/t/air-jordan-14-chartreuse")),
+ ("Nike Women's Rejuven8 Run 4x4 \"Pale Ivory and Sail\"","Nike","2027-01-12",145,"IU3143-100",*_snkrs_up("Women's Rejuven8 Run 4x4 Pale Ivory and Sail","https://www.nike.com/launch/t/women-s-rejuven8-run-4x4-pale-ivory-and-sail")),
+ ("Nike Women's Rejuven8 Run 4x4 \"Olive Aura and College Grey\"","Nike","2027-01-12",145,"IU3143-300",*_snkrs_up("Women's Rejuven8 Run 4x4 Olive Aura and College Grey","https://www.nike.com/launch/t/women-s-rejuven8-run-4x4-olive-aura-and-college-grey")),
+ ("Nike Vaporposite Pro Cleat \"Black and White\"","Nike","2027-01-15",200,"JF3430-001",*_snkrs_up("Vaporposite Pro Football Cleats Black and White","https://www.nike.com/launch/t/vaporposite-pro-football-cleats-black-and-white")),
+ ("Air Jordan 12 \"Obsidian\"","Jordan","2027-01-23",215,"CT8013-401",SNK,("Sneaker News: Air Jordan 12 Obsidian 2027","https://sneakernews.com/2026/10/07/air-jordan-12-obsidian-ct8013-401/")),
+ ("Air Jordan 3 \"Red Flip\"","Jordan","2027-02-13",215,"JA7983-636",SNK,("Sneaker News: Air Jordan 3 Red Flip","https://sneakernews.com/2026/05/22/air-jordan-3-flip-super-bowl-ja7983-636/")),
+ ("Nike Air Foamposite One \"Phoenix Suns\"","Nike","2027-02-19",240,"IQ0159-500",SNK,("Sneaker News: Air Foamposite One Phoenix Suns 2027","https://sneakernews.com/2026/12/04/nike-air-foamposite-one-phoenix-suns-iq0159-500/")),
+ ("Air Jordan 17 \"College Blue\"","Jordan","2027-02-19",355,"JA4259-100",SNK,("Sneaker News: Air Jordan 17 College Blue 2027","https://sneakernews.com/2026/11/25/air-jordan-17-college-blue-ja4259-100-release-date/")),
+ ("MoMA x Air Jordan 1 High OG \"Black and Pure Purple\"","Jordan","2027-03-20",205,"JF3014-003",SNK,("Sneaker Files: MoMA x Air Jordan 1 High OG 2027","https://www.sneakerfiles.com/moma-air-jordan-1-high-og-2027-colorways/")),
+]
+# Dated stories that are not yet rows above can still feed the calendar when an article dict
+# carries a confirmed calendar block: date, price, sku, brand, name, source. Unconfirmed dates stay out.
+RELEASE_STORIES = [
+ {"slug":"corteiz-nike-shox-r419-black-widow-snkrs-december-30-190-iq9951-002","sku":"IQ9951-002"},
+ {"slug":"well-off-forever-nike-air-dt-proto-92-off-noir-white-december-30-180-jf7593-100","sku":"JF7593-100"},
+ {"slug":"air-jordan-11-low-ie-doernbecher-ix8191-922-january-1-2027-200-dollars","sku":"IX8191-922","confirmed":False},
+ {"slug":"air-jordan-14-retro-chartreuse-official-look-january-2027-215-ix0206-001","sku":"IX0206-001"},
+ {"slug":"air-jordan-12-obsidian-release-date-january-23-2027-215","sku":"CT8013-401"},
+ {"slug":"nike-air-foamposite-one-phoenix-suns-2027-february-19-240-iq0159-500-all-star-weekend","sku":"IQ0159-500"},
+ {"slug":"air-jordan-3-red-flip-varsity-red-february-13-2027-215-ja7983-636-super-bowl-lxi","sku":"JA7983-636"},
+ {"slug":"air-jordan-17-retro-college-blue-ja4259-100-february-19-2027-355-briefcase-all-star","sku":"JA4259-100"},
+ {"slug":"moma-air-jordan-1-high-og-black-pure-purple-march-20-2027-205-jf3014-003","sku":"JF3014-003"},
 ]
 SNWR=("Sneaker News","https://sneakernews.com/2026/10/25/sneaker-releases-october-25-31-2026/")
 RESTOCKS = [
@@ -100,3 +144,12 @@ RELEASES += [
 _UP2={"IO6259-800":"https://www.nike.com/launch/t/kobe-8-protro-shanghai-fireworks-laser-orange-and-safety-orange","IZ1800-200":"https://www.nike.com/launch/t/womens-air-jordan-11-magic-ball","IQ5365-400":"https://www.nike.com/launch/t/air-bakin-high-sp-varsity-royal-and-black"}
 RELEASES=[(r[:5]+_snkrs(r[0].replace('"',''),_UP2[r[4]])) if r[4] in _UP2 else r for r in RELEASES]
 RESTOCKS = [("Air Jordan 41 \"Ruby\"","2026-10-30","Nike (online)",205,"HV6474-601",("CartTactic","https://carttactic.com/air-jordan-41-ruby-restock-nike/"))] + RESTOCKS
+# Later restocks the site reported after the October log. October rows stay in RESTOCKS above.
+RESTOCKS_LATER = [
+ ("Pharrell x adidas Adistar Jellyfish \"Triple Black\"","2026-11-25","adidas and select retailers",300,"KJ3841",("Sole Retriever","https://www.soleretriever.com/news/articles/pharrell-x-adidas-adistar-jellyfish-triple-black-restock-november-2026")),
+ ("G-Unit x Reebok G6 \"White/Blue/Red\"","2026-11-20","Reebok, Foot Locker and select retailers",130,"100289469",("The Source","https://thesource.com/2026/11/18/50-cent-reebok-g-unit-g6-original-colorway/")),
+]
+RESTOCK_STORIES = [
+ ("G-Unit G6 restock, 20 November","/news/g-unit-reebok-g6-og-restock-november-20-130-reebok-foot-locker/"),
+ ("Pharrell Jellyfish Triple Black restock, 25 November","https://restockrally.com/news/pharrell-adidas-adistar-jellyfish-triple-black-restock-november-25-300-dollars/"),
+]
