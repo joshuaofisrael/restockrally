@@ -1,0 +1,14 @@
+{
+  "name": "restockrally-legal-gate-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:consent": "node scripts/consent_test.mjs",
+    "test:a11y": "node scripts/a11y_scan.mjs",
+    "test:legal-pages": "python3 scripts/legal_pages_check.py"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.3",
+    "playwright": "^1.57.0"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "legal_pages": [
+    {
+      "path": "/privacy/",
+      "exists": true,
+      "checks": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/terms/",
+      "exists": true,
+      "checks": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/disclaimer/",
+      "exists": true,
+      "checks": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/copyright/",
+      "exists": true,
+      "checks": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/image-policy/",
+      "exists": true,
+      "checks": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/affiliate-disclosure/",
+      "exists": true,
+      "checks": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/corrections/",
+      "exists": true,
+      "checks": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/sources-ethics/",
+      "exists": true,
+      "checks": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/about/",
+      "exists": true,
+      "checks": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/contact/",
+      "exists": true,
+      "checks": [
+        "no finding"
+      ]
+    }
+  ],
+  "link_checks": [
+    {
+      "path": "/privacy/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/terms/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/disclaimer/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/copyright/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/image-policy/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/affiliate-disclosure/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/corrections/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/sources-ethics/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/about/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/contact/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/releases/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/restocks/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/news/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/news/air-jordan-3-not-nice-list-if4396-001-november-21/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    },
+    {
+      "path": "/shoes/air-jordan-6-white-infrared/",
+      "broken_local": [],
+      "notes": [
+        "no finding"
+      ]
+    }
+  ],
+  "live_diff_notes": [
+    "live fetch failed: HTTP Error 403: Forbidden"
+  ]
+}

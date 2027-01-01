@@ -1,0 +1,127 @@
+{
+  "note": "Real geo-IP cannot be simulated; EEA-like uses de-DE + Europe/Berlin only.",
+  "results": [
+    {
+      "label": "local/US",
+      "banner_on_first_load": true,
+      "before_tracking": [],
+      "before_cookies": [],
+      "before_ls": {},
+      "after_reject_tracking": [],
+      "after_withdraw_tracking": [],
+      "after_accept_tracking": [
+        "https://www.googletagmanager.com/gtag/js?id=G-LE2DZJFW6R",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-LE2DZJFW6R&gtm=45je6cg1h1v9283855220za208zd9283855220xf1&_p=1798771123941&gcs=G101&gcd=13q3r3q3q7l1&npa=1&dma_cps=-&dma=0&cid=1809530364.1798771124&frm=0&ngs=1&pscdl=denied&rcb=13&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385423~125040403~125040411&dl=http%3A%2F%2F127.0.0.1%3A33627%2F&sid=1798771124&sct=1&seg=0&dt=RestockRally%3A%20Fast%20sneaker%20release%20dates%2C%20restocks%20and%20raffles&_tu=CAg&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&ep.anonymize_ip=true&tfd=3512"
+      ],
+      "after_accept_ls": {
+        "rr-analytics-consent": "granted",
+        "mtm-analytics-consent": "granted"
+      }
+    },
+    {
+      "label": "local/EEA-like",
+      "banner_on_first_load": true,
+      "before_tracking": [],
+      "before_cookies": [],
+      "before_ls": {},
+      "after_reject_tracking": [],
+      "after_withdraw_tracking": [],
+      "after_accept_tracking": [
+        "https://www.googletagmanager.com/gtag/js?id=G-LE2DZJFW6R",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-LE2DZJFW6R&gtm=45je6cg1v9283855220za208zd9283855220xf1&_p=1798771128541&gcs=G101&gcd=13q3r3q3q7l1&npa=1&dma_cps=-&dma=0&cid=717676811.1798771129&frm=0&ngs=1&pscdl=denied&rcb=19&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616985~115938466~115938469~119404697~119793974~120213116~120385423~121284208~124411063~125040403~125040411&dl=http%3A%2F%2F127.0.0.1%3A33627%2F&sid=1798771128&sct=1&seg=0&dt=RestockRally%3A%20Fast%20sneaker%20release%20dates%2C%20restocks%20and%20raffles&_tu=CAg&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&ep.anonymize_ip=true&tfd=3517"
+      ],
+      "after_accept_ls": {
+        "rr-analytics-consent": "granted",
+        "mtm-analytics-consent": "granted"
+      }
+    },
+    {
+      "label": "local/US+GPC",
+      "banner_on_first_load": false,
+      "before_tracking": [],
+      "before_cookies": [],
+      "before_ls": {
+        "rr-analytics-consent": "denied",
+        "mtm-analytics-consent": "denied"
+      },
+      "after_reject_tracking": [],
+      "after_withdraw_tracking": [],
+      "after_accept_tracking": [],
+      "after_accept_ls": null
+    },
+    {
+      "label": "live/US",
+      "banner_on_first_load": true,
+      "before_tracking": [
+        "https://www.googletagmanager.com/gtag/js?id=G-LE2DZJFW6R",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-LE2DZJFW6R&gtm=45je6cg1h1v9283855220za208zd9283855220xf1&_p=1798771131290&gcs=G101&gcd=13p3t3p3p7l1&npa=1&dma_cps=-&dma=0&cid=820523316.1798771131&frm=0&ngs=1&pscdl=denied&rcb=5&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938468~120213116~120385423~121284208~125040403~125040411&sid=1798771131&sct=1&seg=0&dl=https%3A%2F%2Frestockrally.com%2F&dt=RestockRally%3A%20Fast%20sneaker%20release%20dates%2C%20restocks%20and%20raffles&_tu=CAg&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=290"
+      ],
+      "before_cookies": [
+        "_ga",
+        "_ga_LE2DZJFW6R"
+      ],
+      "before_ls": {},
+      "after_reject_tracking": [],
+      "after_withdraw_tracking": [
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-LE2DZJFW6R&gtm=45je6cg1h1v9283855220za200zd9283855220xf1&_p=1798771131290&gcs=G100&gcd=13p3u3p3p7l1&npa=1&dma_cps=-&dma=0&_eu=AEA&ae=a&cid=835438693.1798771134&frm=0&ngs=1&pscdl=denied&rcb=5&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=2&tag_exp=115938466~115938468~120213116~120385423~121284208~125040403~125040411&sid=1798771133&sct=1&seg=0&dl=https%3A%2F%2Frestockrally.com%2F&dt=RestockRally%3A%20Fast%20sneaker%20release%20dates%2C%20restocks%20and%20raffles&_tu=CAg&en=scroll&_fv=1&_nsi=1&_ss=1&epn.percent_scrolled=90&tfd=2564"
+      ],
+      "after_accept_tracking": [],
+      "after_accept_ls": {
+        "rr-analytics-consent": "granted",
+        "mtm-analytics-consent": "granted"
+      }
+    },
+    {
+      "label": "live/EEA-like",
+      "banner_on_first_load": true,
+      "before_tracking": [
+        "https://www.googletagmanager.com/gtag/js?id=G-LE2DZJFW6R",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-LE2DZJFW6R&gtm=45je6cg1v9283855220za208zd9283855220xf1&_p=1798771136231&gcs=G101&gcd=13p3t3p3p7l1&npa=1&dma_cps=-&dma=0&cid=301855510.1798771136&frm=0&ngs=1&pscdl=denied&rcb=4&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115938466~115938469~120213116~120385423~124896444~125040403~125040411&sid=1798771136&sct=1&seg=0&dl=https%3A%2F%2Frestockrally.com%2F&dt=RestockRally%3A%20Fast%20sneaker%20release%20dates%2C%20restocks%20and%20raffles&_tu=CAg&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=298"
+      ],
+      "before_cookies": [
+        "_ga",
+        "_ga_LE2DZJFW6R"
+      ],
+      "before_ls": {},
+      "after_reject_tracking": [],
+      "after_withdraw_tracking": [
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-LE2DZJFW6R&gtm=45je6cg1v9283855220za200zd9283855220xf1&_p=1798771136231&gcs=G100&gcd=13p3u3p3p7l1&npa=1&dma_cps=-&dma=0&_eu=AEA&ae=a&cid=827597418.1798771139&frm=0&ngs=1&pscdl=denied&rcb=4&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=2&tag_exp=115938466~115938469~120213116~120385423~124896444~125040403~125040411&sid=1798771138&sct=1&seg=0&dl=https%3A%2F%2Frestockrally.com%2F&dt=RestockRally%3A%20Fast%20sneaker%20release%20dates%2C%20restocks%20and%20raffles&_tu=CAg&en=scroll&_fv=1&_nsi=1&_ss=1&epn.percent_scrolled=90&tfd=2580"
+      ],
+      "after_accept_tracking": [],
+      "after_accept_ls": {
+        "rr-analytics-consent": "granted",
+        "mtm-analytics-consent": "granted"
+      }
+    },
+    {
+      "label": "live/US+GPC",
+      "banner_on_first_load": true,
+      "before_tracking": [
+        "https://www.googletagmanager.com/gtag/js?id=G-LE2DZJFW6R",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-LE2DZJFW6R&gtm=45je6cg1v9283855220za208zd9283855220xf1&_p=1798771141217&gcs=G101&gcd=13p3t3p3p7l1&npa=1&dma_cps=-&dma=0&cid=116020243.1798771141&frm=0&ngs=1&pscdl=denied&rcb=15&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120213116~120385423~124896446~125040403~125040411&sid=1798771141&sct=1&seg=0&dl=https%3A%2F%2Frestockrally.com%2F&dt=RestockRally%3A%20Fast%20sneaker%20release%20dates%2C%20restocks%20and%20raffles&_tu=CAg&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=314"
+      ],
+      "before_cookies": [
+        "_ga",
+        "_ga_LE2DZJFW6R"
+      ],
+      "before_ls": {},
+      "after_reject_tracking": [
+        "https://www.googletagmanager.com/gtag/js?id=G-LE2DZJFW6R",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-LE2DZJFW6R&gtm=45je6cg1v9283855220za208zd9283855220xf1&_p=1798771141217&gcs=G101&gcd=13p3t3p3p7l1&npa=1&dma_cps=-&dma=0&cid=116020243.1798771141&frm=0&ngs=1&pscdl=denied&rcb=15&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120213116~120385423~124896446~125040403~125040411&sid=1798771141&sct=1&seg=0&dl=https%3A%2F%2Frestockrally.com%2F&dt=RestockRally%3A%20Fast%20sneaker%20release%20dates%2C%20restocks%20and%20raffles&_tu=CAg&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=314"
+      ],
+      "after_withdraw_tracking": [],
+      "after_accept_tracking": [],
+      "after_accept_ls": null
+    }
+  ]
+}
