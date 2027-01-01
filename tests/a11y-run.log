@@ -1,0 +1,33 @@
+[
+  {
+    "path": "/",
+    "violations": [],
+    "passes": 25,
+    "incomplete": 0
+  },
+  {
+    "path": "/releases/",
+    "violations": [],
+    "passes": 27,
+    "incomplete": 0
+  },
+  {
+    "path": "/news/air-jordan-3-not-nice-list-if4396-001-november-21/",
+    "violations": [],
+    "passes": 25,
+    "incomplete": 0
+  },
+  {
+    "path": "/privacy/",
+    "violations": [],
+    "passes": 24,
+    "incomplete": 0
+  },
+  {
+    "path": "/affiliate-disclosure/",
+    "violations": [],
+    "passes": 24,
+    "incomplete": 0
+  }
+]
+a11y: no critical/serious violations on scanned pages

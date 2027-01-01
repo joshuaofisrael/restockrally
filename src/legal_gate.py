@@ -17,7 +17,7 @@ CR = os.environ.get("CONTENT_REVIEW_DIR", "/workspace/content-review")
 QUEUE, APPROVALS = os.path.join(CR, "queue.jsonl"), os.path.join(CR, "approvals.jsonl")
 DRAFTS = os.path.join(CR, "drafts", "restockrally")
 SITE, BOT = "restockrally.com", "Sneaker News Bot"
-LEGAL = {p + "/index.html" for p in ("terms", "privacy", "disclaimer", "copyright", "affiliate-disclosure", "corrections", "sources-ethics", "contact", "contact/thanks", "about")}
+LEGAL = {p + "/index.html" for p in ("terms", "privacy", "disclaimer", "copyright", "affiliate-disclosure", "corrections", "sources-ethics", "contact", "contact/thanks", "about", "image-policy")}
 R1 = re.compile(r"(?i)\b(fraud\w*|corrupt\w*|convicted|indicted|arrested|charged with|lawsuit|sued|scammers?|scammed|embezzl\w*|misconduct|dishonest\w*|cover[ -]?up|abused? by|accused of|allegedly|counterfeit(er|ers|ing)? by|ripp(ed|ing) off|steal\w* from)\b")
 R5 = re.compile(r"(?i)\b(guaranteed (returns?|profit)|you should (buy|invest|sell)|investment advice|resell(ing)? for a guaranteed|sure(-| )fire profit|tax advice|legal advice for your|dosage|take \d+ ?mg)\b")
 R6 = re.compile(r"(?i)\b(election|ballot|polling (place|station|location)|voter registration|register to vote|voting (day|date|deadline)|certified results?|absentee)\b")
@@ -63,6 +63,9 @@ def check_article(a, ok=None, hl=None):
     full = " ".join([a.get("title", ""), a.get("description", ""), visible(a.get("body", ""))] + [s[0] for s in a.get("sources", [])])
     f = text_flags(full)
     f += media_flags(a.get("body", ""), ok)
+    img = a.get("image")
+    if img and img not in ok:
+        f.append((3, img, "Hero image missing from src/content_rights.json; point at a recorded asset, hold the image, or record a licence with evidence."))
     src = [s for s in a.get("sources", []) if str(s[1]).startswith("http") and "restockrally.com" not in s[1]]
     if not src: f.append((4, "no sources list with external URLs", "Add sources actually accessed, or hold."))
     if not re.search(r'href="https?://(?!restockrally\.com)', a.get("body", "")):
